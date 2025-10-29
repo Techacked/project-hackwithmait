@@ -123,6 +123,7 @@ export type Database = {
           image_url: string | null
           location_lat: number | null
           location_lng: number | null
+          same_issue_count: number
           status: string
           title: string
         }
@@ -135,6 +136,7 @@ export type Database = {
           image_url?: string | null
           location_lat?: number | null
           location_lng?: number | null
+          same_issue_count?: number
           status?: string
           title: string
         }
@@ -147,6 +149,7 @@ export type Database = {
           image_url?: string | null
           location_lat?: number | null
           location_lng?: number | null
+          same_issue_count?: number
           status?: string
           title?: string
         }

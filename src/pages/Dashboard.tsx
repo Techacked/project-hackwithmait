@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +14,7 @@ interface Stats {
 }
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [stats, setStats] = useState<Stats>({
     total: 0,
     pending: 0,
@@ -120,11 +122,17 @@ const Dashboard = () => {
             <CardTitle>Quick Actions</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="flex items-center justify-between p-3 bg-secondary rounded-lg">
+            <div 
+              className="flex items-center justify-between p-3 bg-secondary rounded-lg cursor-pointer hover:bg-secondary/80 transition-colors"
+              onClick={() => navigate("/create-report")}
+            >
               <span className="font-medium">Report a new issue</span>
               <Badge variant="default">Start</Badge>
             </div>
-            <div className="flex items-center justify-between p-3 bg-secondary rounded-lg">
+            <div 
+              className="flex items-center justify-between p-3 bg-secondary rounded-lg cursor-pointer hover:bg-secondary/80 transition-colors"
+              onClick={() => navigate("/community")}
+            >
               <span className="font-medium">View community reports</span>
               <Badge variant="outline">Explore</Badge>
             </div>

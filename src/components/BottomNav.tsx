@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from "react-router-dom";
-import { Home, PlusCircle, FileText, Users, UserCircle } from "lucide-react";
+import { Home, PlusCircle, FileText, Users, Trophy, UserCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const BottomNav = () => {
@@ -11,6 +11,7 @@ const BottomNav = () => {
     { icon: PlusCircle, label: "Report", path: "/create-report" },
     { icon: FileText, label: "My Reports", path: "/my-reports" },
     { icon: Users, label: "Community", path: "/community" },
+    { icon: Trophy, label: "Leaderboard", path: "/leaderboard" },
     { icon: UserCircle, label: "Profile", path: "/profile" },
   ];
 

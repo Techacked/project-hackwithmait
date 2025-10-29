@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import BottomNav from "@/components/BottomNav";
 import { useToast } from "@/hooks/use-toast";
-import { ThumbsUp, MessageCircle, Calendar, MapPin } from "lucide-react";
+import { ThumbsUp, MessageCircle, Calendar, AlertCircle } from "lucide-react";
 
 interface Report {
   id: string;
@@ -16,6 +16,7 @@ interface Report {
   image_url: string | null;
   status: string;
   created_at: string;
+  same_issue_count: number;
   profiles: {
     name: string;
   };
@@ -135,6 +136,33 @@ const Community = () => {
     }
   };
 
+  const handleSameIssue = async (reportId: string) => {
+    if (!userId) return;
+
+    try {
+      const report = reports.find((r) => r.id === reportId);
+      if (!report) return;
+
+      await supabase
+        .from("reports")
+        .update({ same_issue_count: report.same_issue_count + 1 })
+        .eq("id", reportId);
+
+      toast({
+        title: "Marked as same issue",
+        description: "Thank you for confirming this issue!",
+      });
+
+      fetchReports();
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message,
+      });
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-background pb-24 flex items-center justify-center">
@@ -192,6 +220,15 @@ const Community = () => {
                       <MessageCircle className="h-4 w-4 mr-1" />
                       {report.comments.length}
                     </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleSameIssue(report.id)}
+                      className="text-orange-600"
+                    >
+                      <AlertCircle className="h-4 w-4 mr-1" />
+                      Same Issue ({report.same_issue_count})
+                    </Button>
                   </div>
 
                   <div className="flex gap-2 pt-2">
