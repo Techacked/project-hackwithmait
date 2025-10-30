@@ -96,6 +96,7 @@ export type Database = {
           id: string
           location: string | null
           name: string
+          avatar_url: string | null
         }
         Insert: {
           created_at?: string | null
@@ -103,6 +104,7 @@ export type Database = {
           id: string
           location?: string | null
           name: string
+          avatar_url?: string | null
         }
         Update: {
           created_at?: string | null
@@ -110,6 +112,7 @@ export type Database = {
           id?: string
           location?: string | null
           name?: string
+          avatar_url?: string | null
         }
         Relationships: []
       }

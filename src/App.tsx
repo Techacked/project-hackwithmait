@@ -12,6 +12,7 @@ import Community from "./pages/Community";
 import Leaderboard from "./pages/Leaderboard";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+import FloatingAIAgent from "./components/FloatingAIAgent";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <FloatingAIAgent />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
